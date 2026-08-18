@@ -1,6 +1,9 @@
 import { useState } from 'react'
 import PaginaFilmes from './components/PaginaFilmes'
 import PaginaSobre from './components/PaginaSobre'
+import PaginaContato from './components/PaginaContato'
+import filmes from './data/filmes'
+import Rodape from './components/Rodape'
 import './App.css'
 
 function App() {
@@ -33,13 +36,24 @@ function App() {
         >
           Sobre
         </button>
+        <button
+          className={tela === 'contato' ? 'menu-botao ativo' : 'menu-botao'}
+          onClick={() => setTela('contato')}
+        >
+          Contato
+        </button>
+
       </nav>
+
+       <p className="menu-total">Total de filmes: {filmes.length}</p>
 
       {/* Mostra o componente conforme a tela escolhida. */}
       {tela === 'filmes' && <PaginaFilmes />}
       {tela === 'sobre' && <PaginaSobre />}
+      {tela === 'contato' && <PaginaContato />}
+      {<Rodape />}
     </div>
-  )
+  );
 }
 
-export default App
+export default App;
